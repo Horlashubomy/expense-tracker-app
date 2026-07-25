@@ -1,0 +1,81 @@
+.container {
+  min-height: 100vh;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- shared primitives ---------- */
+
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(11, 31, 51, 0.06);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0;
+}
+
+p {
+  color: var(--ink-soft);
+}
+
+button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+input {
+  font-family: var(--font-body);
+}
+
+/* a "torn off a pad" bottom edge — the signature receipt shape */
+.receipt-edge {
+  position: relative;
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 100%,
+    96% 94%, 92% 100%, 88% 94%, 84% 100%, 80% 94%, 76% 100%,
+    72% 94%, 68% 100%, 64% 94%, 60% 100%, 56% 94%, 52% 100%,
+    48% 94%, 44% 100%, 40% 94%, 36% 100%, 32% 94%, 28% 100%,
+    24% 94%, 20% 100%, 16% 94%, 12% 100%, 8% 94%, 4% 100%, 0% 94%
+  );
+  padding-bottom: 26px;
+}
+
+/* pill badges for categories / status */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge-green { background: var(--green-pale); color: var(--green-dark); }
+.badge-amber { background: var(--amber-pale); color: var(--amber); }
+.badge-danger { background: var(--danger-pale); color: var(--danger); }
+.badge-gold { background: var(--gold-pale); color: var(--gold); }
